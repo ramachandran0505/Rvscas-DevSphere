@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 
-const BASE = (import.meta.env.VITE_API_URL || 'http://localhost:5001/api').replace(/\/$/, '');
+const BASE = (import.meta.env.VITE_API_URL || import.meta.env.API_URL || 'http://localhost:5001/api').replace(/\/$/, '');
 
 export const getToken = () => {
   try { return localStorage.getItem('ds_token'); } catch { return null; }
