@@ -28,9 +28,6 @@ npm install
 npm run dev                 # site on http://localhost:5173
 ```
 
-Admin login: open `/admin`, use `ADMIN_EMAIL` / `ADMIN_PASSWORD` from `server/.env`
-(defaults `admin@rvscas.edu` / `Admin@123`). **Change the password in `.env` before you seed on a real server.**
-
 > `npm run seed` deletes all projects, apps, events, ideas, feedback etc. and re-inserts the sample data.
 > Run it once at the start, not after you have added real data. (It only resets the admin password, it never deletes admins.)
 
