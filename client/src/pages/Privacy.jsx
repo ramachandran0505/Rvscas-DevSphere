@@ -1,0 +1,44 @@
+import { Link } from 'react-router-dom';
+import { COLLEGE, DEPT, PageHero } from '../components/Common';
+import { Seo } from '../components/Seo';
+
+export default function Privacy() {
+  return (
+    <>
+      <Seo
+        title="Privacy & Terms"
+        path="/privacy"
+        description="Cookie-free privacy commitment and terms of use for RVSCAS DevSphere."
+      />
+      <PageHero
+        title="Privacy & Terms"
+        subtitle="Cookie-free by design. Simple, transparent guidelines for students and visitors."
+      />
+      <div className="container section">
+        <div className="panel stack" style={{ maxWidth: 820 }}>
+          <section>
+            <h2>Cookie-Free Portal</h2>
+            <p className="muted">
+              RVSCAS DevSphere does not use advertising trackers, third-party analytics cookies, or behavioral profiling. Only essential browser local storage is used on your device to remember your dark/light theme preference and, for staff only, an encrypted admin session token.
+            </p>
+          </section>
+          <section>
+            <h2>Idea & Feedback Submissions</h2>
+            <p className="muted">
+              When you submit an idea or feedback, your name, email (for idea tracking), and project details are stored in the department database solely for faculty review, mentoring, and showcase approval.
+            </p>
+          </section>
+          <section>
+            <h2>Terms of Use</h2>
+            <p className="muted">
+              Project descriptions, apps, and achievements showcased on this portal belong to the respective student teams and the {DEPT}, {COLLEGE}. Please avoid submitting sensitive personal credentials or confidential data in public forms.
+            </p>
+          </section>
+          <div>
+            <Link to="/" className="btn secondary">Back to Home</Link>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,24 @@
+{
+  "name": "RVSCAS DevSphere",
+  "short_name": "DevSphere",
+  "description": "Innovation portal of the Department of MCA, RVS College of Arts and Science, Sulur, Coimbatore.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f5",
+  "theme_color": "#7c0201",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/rvscas-logo.png",
+      "sizes": "945x945",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

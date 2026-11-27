@@ -1,0 +1,48 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const mongoose = require('mongoose');
+const api = require('./routes/api');
+
+const app = express();
+
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is missing. Copy .env.example to .env and set it.');
+  process.exit(1);
+}
+
+app.set('trust proxy', 1);
+app.use(helmet());
+const origins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173').split(',').map((s) => s.trim());
+app.use(cors({ origin: origins }));
+app.use(express.json({ limit: '100kb' }));
+
+app.get('/', (req, res) => res.json({ name: 'RVSCAS DevSphere API', ok: true }));
+app.use('/api', api);
+
+app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'Invalid JSON payload' });
+  if (err.name === 'ValidationError') return res.status(400).json({ message: Object.values(err.errors).map((e) => e.message).join(', ') });
+  if (err.name === 'CastError') return res.status(400).json({ message: 'Invalid value' });
+  console.error(err);
+  res.status(500).json({ message: 'Something went wrong' });
+});
+
+async function start(uri) {
+  const mongoUri = uri || process.env.MONGO_URI;
+  if (!mongoUri) {
+    throw new Error('MONGO_URI is missing. Copy .env.example to .env and set it.');
+  }
+  await mongoose.connect(mongoUri);
+  console.log('MongoDB connected');
+  const port = process.env.PORT || 5001;
+  return app.listen(port, () => console.log(`DevSphere API running on port ${port}`));
+}
+
+if (require.main === module) {
+  start().catch((e) => { console.error('Failed to start:', e.message); process.exit(1); });
+}
+
+module.exports = { app, start };
