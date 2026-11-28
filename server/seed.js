@@ -40,7 +40,6 @@ const data = {
       specialization: 'Image Processing',
       email: 'director_scs@rvsgroup.com',
       phone: '9865370999',
-      photo: '/faculty/navaneetham.jpg',
       order: 1,
     },
     {
@@ -50,7 +49,6 @@ const data = {
       specialization: 'Data mining',
       email: 'purusothaman@rvsgroup.com',
       phone: '9952646133',
-      photo: '/faculty/purusothaman.jpg',
       order: 2,
     },
     {
@@ -60,7 +58,6 @@ const data = {
       specialization: 'Full stack (MERN)',
       email: 'swathy@rvsgroup.com',
       phone: '9842386383',
-      photo: '/faculty/swathy.jpg',
       order: 3,
     },
     {
@@ -70,7 +67,6 @@ const data = {
       specialization: 'Business Analytics, Cybersecurity, Google IT Support, Data Science',
       email: 'velava@rvsgroup.com',
       phone: '+91 82208 03380',
-      photo: '/faculty/velava.jpg',
       order: 4,
     },
     {
@@ -80,7 +76,6 @@ const data = {
       specialization: 'Full-stack Development (JavaScript, CSS, HTML5)',
       email: 'jegankarthi@rvsgroup.com',
       phone: '+91 95784 03906',
-      photo: '/faculty/jegan.jpg',
       order: 5,
     },
   ],

@@ -1411,7 +1411,11 @@ tr:last-child td { border-bottom: 0; }
   .resp-table td:last-child .row { flex-wrap: nowrap; }
   .resp-table td::before { content: none; }
   .resp-table th { position: sticky; top: 0; z-index: 2; }
+  .resp-table.faculty-table { max-height: none; }
+  .resp-table.faculty-table th:last-child,
+  .resp-table.faculty-table td:last-child { width: auto; white-space: normal; }
 }
+.faculty-contact { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; }
 
 /* 1024px+: Tablets landscape & small laptops */
 @media (min-width: 1024px) {

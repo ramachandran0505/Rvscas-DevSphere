@@ -96,7 +96,6 @@ export const RESOURCES = [
       { name: 'email', label: 'Email', type: 'email', group: 'Contact & Display' },
       { name: 'phone', label: 'Contact Number', group: 'Contact & Display' },
       { name: 'order', label: 'Display order', type: 'number', hint: 'Smaller number shows first', group: 'Contact & Display' },
-      { name: 'photo', label: 'Photo URL', type: 'url', previewImage: true, group: 'Contact & Display' },
     ],
   },
   {

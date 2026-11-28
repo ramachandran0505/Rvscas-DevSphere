@@ -56,7 +56,6 @@ const Faculty = model('Faculty', new Schema({
   specialization: String,
   email: String,
   phone: String,
-  photo: String,
   order: { type: Number, default: 0 },
 }, opts));
 
