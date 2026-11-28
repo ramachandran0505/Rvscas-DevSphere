@@ -14,7 +14,8 @@ export const setToken = (t) => {
 };
 
 export async function api(path, { method = 'GET', body, auth = false, signal } = {}) {
-  const headers = { 'Content-Type': 'application/json' };
+  const headers = {};
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (auth) {
     const token = getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
