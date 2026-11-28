@@ -1443,21 +1443,19 @@ tr:last-child td { border-bottom: 0; }
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .resp-table.faculty-table table { min-width: 780px; }
+  .resp-table.faculty-table table { min-width: 720px; }
   .resp-table.faculty-table tbody { display: table-row-group; }
   .resp-table.faculty-table tbody tr:nth-child(even) { background: rgba(124, 2, 1, 0.025); }
   :root[data-theme='dark'] .resp-table.faculty-table tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.025); }
   .resp-table.faculty-table td { padding: 14px 16px; text-align: left; }
   .resp-table.faculty-table th:first-child,
-  .resp-table.faculty-table td:first-child { width: 48px; text-align: center; font-weight: 700; color: var(--muted); }
+  .resp-table.faculty-table td:first-child { width: auto; min-width: 155px; text-align: left; }
   .resp-table.faculty-table th:nth-child(2),
-  .resp-table.faculty-table td:nth-child(2) { min-width: 155px; }
+  .resp-table.faculty-table td:nth-child(2) { min-width: 150px; }
   .resp-table.faculty-table th:nth-child(3),
   .resp-table.faculty-table td:nth-child(3) { min-width: 150px; }
   .resp-table.faculty-table th:nth-child(4),
-  .resp-table.faculty-table td:nth-child(4) { min-width: 150px; }
-  .resp-table.faculty-table th:nth-child(5),
-  .resp-table.faculty-table td:nth-child(5) { min-width: 165px; }
+  .resp-table.faculty-table td:nth-child(4) { min-width: 165px; }
   .resp-table.faculty-table th:last-child,
   .resp-table.faculty-table td:last-child {
     width: auto;

@@ -56,7 +56,6 @@ export default function Faculty() {
               <table>
                 <thead>
                   <tr>
-                    <th>#</th>
                     <th>Name</th>
                     <th>Designation</th>
                     <th>Qualification</th>
@@ -65,9 +64,8 @@ export default function Faculty() {
                   </tr>
                 </thead>
                 <tbody>
-                  {items.map((f, idx) => (
+                  {items.map((f) => (
                     <tr key={f._id}>
-                      <td data-label="No.">{idx + 1}</td>
                       <td data-label="Name"><b>{f.name}</b></td>
                       <td data-label="Designation">{f.designation || '—'}</td>
                       <td data-label="Qualification">{f.qualification || '—'}</td>
