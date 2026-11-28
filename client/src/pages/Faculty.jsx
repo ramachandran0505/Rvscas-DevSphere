@@ -67,7 +67,7 @@ export default function Faculty() {
                 <tbody>
                   {items.map((f, idx) => (
                     <tr key={f._id}>
-                      <td data-label="#">{idx + 1}</td>
+                      <td data-label="No.">{idx + 1}</td>
                       <td data-label="Name"><b>{f.name}</b></td>
                       <td data-label="Designation">{f.designation || '—'}</td>
                       <td data-label="Qualification">{f.qualification || '—'}</td>
@@ -76,12 +76,12 @@ export default function Faculty() {
                         {f.email || f.phone ? (
                           <div className="faculty-contact">
                             {f.email && (
-                              <a href={`mailto:${f.email}`} className="row nowrap" style={{ gap: 6 }}>
+                              <a href={`mailto:${f.email}`}>
                                 <Icons.Mail size={14} /> <span>{f.email}</span>
                               </a>
                             )}
                             {f.phone && (
-                              <a href={`tel:${f.phone}`} className="row nowrap" style={{ gap: 6 }}>
+                              <a href={`tel:${f.phone}`}>
                                 <Icons.Phone size={14} /> <span>{f.phone}</span>
                               </a>
                             )}
