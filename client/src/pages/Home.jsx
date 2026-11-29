@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useFetch } from '../api';
-import { COLLEGE, DEPT, LOCATION, Empty, Loader, Reveal, Stars, Tags, Thumb, Avatar } from '../components/Common';
+import { AppIcon, COLLEGE, DEPT, LOCATION, Empty, Loader, Reveal, safeUrl, Stars, Tags, Thumb, Avatar } from '../components/Common';
 import { Icons } from '../components/Icons';
 import RotatingText from '../components/RotatingText';
 import { Seo } from '../components/Seo';
@@ -111,6 +111,7 @@ function AnimatedCounter({ value }) {
 export default function Home() {
   const stats = useFetch('/stats');
   const featured = useFetch('/projects?featured=true');
+  const apps = useFetch('/apps');
   const feedback = useFetch('/feedback');
 
   const [heroPaused, setHeroPaused] = useState(false);
@@ -170,6 +171,9 @@ export default function Home() {
             <div className="row">
               <Link to="/projects" className="btn amber">
                 Explore Projects <Icons.ArrowRight size={17} />
+              </Link>
+              <Link to="/apps" className="btn hero-apps-btn">
+                <Icons.Smartphone size={17} /> Google Play Apps
               </Link>
               <Link to="/submit-idea" className="btn ghost on-dark">
                 <Icons.Lightbulb size={17} /> Submit Your Idea
@@ -254,6 +258,67 @@ export default function Home() {
       <section className="section alt">
         <div className="container">
           <Reveal>
+            <div className="apps-spotlight">
+              <div className="section-head" style={{ marginBottom: 20 }}>
+                <div>
+                  <span className="tag amber" style={{ marginBottom: 8 }}>
+                    <Icons.Smartphone size={13} /> Live on Google Play Store
+                  </span>
+                  <h2 className="section-title">Google Play Applications</h2>
+                  <p className="section-sub">Mobile apps designed, built, and published by our MCA student developers.</p>
+                </div>
+                <Link to="/apps" className="btn amber">
+                  Explore All Apps {apps.data?.length ? `(${apps.data.length})` : ''} <Icons.ArrowRight size={16} />
+                </Link>
+              </div>
+              <Loader loading={apps.loading} error={apps.error} onRetry={apps.reload} count={3}>
+                {!apps.data?.length ? (
+                  <Empty
+                    title="Google Play Apps"
+                    text="Discover mobile applications built and published by MCA students."
+                    action={<Link to="/apps" className="btn amber">Open Google Play Apps</Link>}
+                  />
+                ) : (
+                  <div className="grid">
+                    {apps.data.slice(0, 3).map((a, i) => (
+                      <article className="card hover" key={a._id}>
+                        <div className="body">
+                          <div className="row nowrap" style={{ alignItems: 'center' }}>
+                            <AppIcon app={a} i={i} />
+                            <div style={{ minWidth: 0 }}>
+                              <h3>{a.name}</h3>
+                              {a.tagline && <span className="muted" style={{ fontSize: '0.88rem' }}>{a.tagline}</span>}
+                            </div>
+                          </div>
+                          {a.developers?.length > 0 && (
+                            <p className="muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+                              Developed by {a.developers.join(', ')}
+                            </p>
+                          )}
+                          <div className="row" style={{ marginTop: 'auto', paddingTop: 6 }}>
+                            {safeUrl(a.playStoreUrl) && (
+                              <a className="btn small" href={safeUrl(a.playStoreUrl)} target="_blank" rel="noopener noreferrer">
+                                <Icons.Smartphone size={15} /> Google Play <Icons.ExternalLink size={13} />
+                              </a>
+                            )}
+                            <Link to="/apps" className="btn small secondary">
+                              View all
+                            </Link>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </Loader>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <Reveal>
             <div className="section-head">
               <div>
                 <h2 className="section-title">Featured Student Projects</h2>
@@ -293,7 +358,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section alt">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -318,7 +383,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -379,7 +444,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section alt">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -403,7 +468,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section">
         <div className="container">
           <Reveal>
             <div className="cta-band">

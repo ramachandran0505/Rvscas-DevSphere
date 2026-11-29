@@ -152,6 +152,22 @@ export function Avatar({ name, src }) {
   );
 }
 
+export function AppIcon({ app, i = 0 }) {
+  const [failed, setFailed] = useState(false);
+  useEffect(() => { setFailed(false); }, [app?.icon]);
+  return (
+    <div className="app-icon-box" aria-hidden="true">
+      {app?.icon && !failed ? (
+        <img src={app.icon} alt="" loading="lazy" onError={() => setFailed(true)} />
+      ) : (
+        <div className={`thumb c${i % 5}`} style={{ fontSize: '1.5rem' }}>
+          {(app?.name || '?')[0].toUpperCase()}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Modal({ onClose, children, footer, label }) {
   const panelRef = useRef(null);
   const onCloseRef = useRef(onClose);

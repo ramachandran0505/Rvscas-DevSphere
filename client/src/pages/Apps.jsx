@@ -1,24 +1,7 @@
-import { useEffect, useState } from 'react';
 import { useFetch } from '../api';
-import { Empty, Loader, PageHero, safeUrl, Stars } from '../components/Common';
+import { AppIcon, Empty, Loader, PageHero, safeUrl, Stars } from '../components/Common';
 import { Icons } from '../components/Icons';
 import { Seo } from '../components/Seo';
-
-function AppIcon({ app, i }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => { setFailed(false); }, [app.icon]);
-  return (
-    <div className="app-icon-box" aria-hidden="true">
-      {app.icon && !failed ? (
-        <img src={app.icon} alt="" loading="lazy" onError={() => setFailed(true)} />
-      ) : (
-        <div className={`thumb c${i % 5}`} style={{ fontSize: '1.5rem' }}>
-          {(app.name || '?')[0].toUpperCase()}
-        </div>
-      )}
-    </div>
-  );
-}
 
 export default function Apps() {
   const { data, loading, error, reload } = useFetch('/apps');
