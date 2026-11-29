@@ -143,11 +143,11 @@ router.delete('/feedback/:id', requireAdmin, wrap(async (req, res) => {
 
 // ---------- Stats ----------
 router.get('/stats', wrap(async (req, res) => {
-  const [projects, apps, awards, events, alumni] = await Promise.all([
+  const [projects, apps, awards, events, faculty, alumni] = await Promise.all([
     M.Project.countDocuments(), M.App.countDocuments(), M.Achievement.countDocuments(),
-    M.Event.countDocuments(), M.Alumni.countDocuments(),
+    M.Event.countDocuments(), M.Faculty.countDocuments(), M.Alumni.countDocuments(),
   ]);
-  res.json({ projects, apps, awards, events, alumni });
+  res.json({ projects, apps, awards, events, faculty, alumni });
 }));
 
 router.get('/admin/stats', requireAdmin, wrap(async (req, res) => {
