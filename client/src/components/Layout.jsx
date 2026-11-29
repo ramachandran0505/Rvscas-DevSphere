@@ -242,8 +242,8 @@ function Footer() {
               {LOCATION} – 641402
             </p>
             <p style={{ marginBottom: 0 }}>
-              <a href="https://rvscasmcafsd2k25.in/" target="_blank" rel="noopener noreferrer">
-                https://rvscasmcafsd2k25.in/
+              <a href="https://mcatechspace.in/" target="_blank" rel="noopener noreferrer">
+                https://mcatechspace.in/
               </a>
             </p>
           </div>

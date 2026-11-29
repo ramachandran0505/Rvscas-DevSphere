@@ -30,8 +30,8 @@ export default function Contact() {
             </p>
             <p className="row" style={{ margin: 0 }}>
               <Icons.ExternalLink size={18} />
-              <a href="https://rvscasmcafsd2k25.in/" target="_blank" rel="noopener noreferrer">
-                https://rvscasmcafsd2k25.in/
+              <a href="https://mcatechspace.in/" target="_blank" rel="noopener noreferrer">
+                https://mcatechspace.in/
               </a>
             </p>
             <p className="row" style={{ margin: 0 }}>
@@ -39,7 +39,7 @@ export default function Contact() {
               <span>Monday – Saturday, 9:00 AM – 4:30 PM IST</span>
             </p>
             <div className="row" style={{ marginTop: 8 }}>
-              <a href="https://rvscasmcafsd2k25.in/" target="_blank" rel="noopener noreferrer" className="btn amber">
+              <a href="https://mcatechspace.in/" target="_blank" rel="noopener noreferrer" className="btn amber">
                 Visit MCA Portal <Icons.ExternalLink size={15} />
               </a>
               <Link to="/submit-idea" className="btn">
