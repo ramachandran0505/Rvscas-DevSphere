@@ -15,7 +15,7 @@ export default function ProjectDetail() {
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: p?.title || 'RVSCAS DevSphere Project', url });
+        await navigator.share({ title: p?.title || 'RVSCAS Tech Space Project', url });
         return;
       } catch (err) {
         if (err?.name === 'AbortError') return;
@@ -36,7 +36,7 @@ export default function ProjectDetail() {
       <Seo
         title={p?.title || 'Project Details'}
         path={`/projects/${id}`}
-        description={p?.description?.slice(0, 155) || 'Student project details on RVSCAS DevSphere.'}
+        description={p?.description?.slice(0, 155) || 'Student project details on RVSCAS Tech Space.'}
       />
 
       <div className="container section">

@@ -98,7 +98,7 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
           <Link to="/" className="brand">
             <LogoMark size={38} />
             <span className="brand-text">
-              <span><span className="brand-prefix">RVSCAS </span>DevSphere</span>
+              <span><span className="brand-prefix">RVSCAS </span>Tech Space</span>
               <small>{DEPT}</small>
             </span>
           </Link>
@@ -158,7 +158,7 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
           <div id="mobile-drawer" ref={drawerRef} className="drawer" role="dialog" aria-modal="true" aria-label="Site navigation">
             <div className="drawer-head">
               <span className="row" style={{ gap: 8, fontWeight: 800 }}>
-                <LogoMark size={28} /> DevSphere
+                <LogoMark size={28} /> Tech Space
               </span>
               <button type="button" className="btn small secondary" onClick={() => setOpen(false)} aria-label="Close navigation menu">
                 <Icons.Close size={18} />
@@ -183,7 +183,7 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
                   onOpenSearch();
                 }}
               >
-                <Icons.Search size={18} /> Search DevSphere
+                <Icons.Search size={18} /> Search Tech Space
               </button>
               <Link to="/submit-idea" className="btn amber">
                 <Icons.Lightbulb size={18} /> Submit an Idea
@@ -208,7 +208,7 @@ function Footer() {
           <div>
             <div className="row" style={{ gap: 10, marginBottom: 10 }}>
               <LogoMark size={48} />
-              <h4 style={{ margin: 0 }}>RVSCAS DevSphere</h4>
+              <h4 style={{ margin: 0 }}>RVSCAS Tech Space</h4>
             </div>
             <p className="muted" style={{ color: '#d0c8c8' }}>
               The innovation portal of the {DEPT}, {COLLEGE}. Learn, build, and turn student ideas into real software.

@@ -15,7 +15,7 @@ function googleCalUrl(ev) {
     action: 'TEMPLATE',
     text: ev.title,
     dates: `${fmt(start)}/${fmt(end)}`,
-    details: ev.description || 'RVSCAS DevSphere Event',
+    details: ev.description || 'RVSCAS Tech Space Event',
     location: ev.venue || 'Department of MCA, RVSCAS, Sulur',
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;

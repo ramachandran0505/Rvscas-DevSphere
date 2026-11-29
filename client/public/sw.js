@@ -1,4 +1,4 @@
-const CACHE = 'devsphere-v1';
+const CACHE = 'techspace-v1';
 const OFFLINE_URL = '/offline.html';
 
 self.addEventListener('install', (event) => {

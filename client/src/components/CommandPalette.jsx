@@ -123,7 +123,7 @@ export function CommandPalette({ open, onClose }) {
             onChange={(e) => { setQ(e.target.value); setIdx(0); }}
             onKeyDown={onInputKey}
             placeholder="Search projects, apps, events, faculty…"
-            aria-label="Search across DevSphere"
+            aria-label="Search across Tech Space"
           />
           <button type="button" className="btn small secondary" onClick={onClose}>Esc</button>
         </div>

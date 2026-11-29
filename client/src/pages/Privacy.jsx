@@ -8,7 +8,7 @@ export default function Privacy() {
       <Seo
         title="Privacy & Terms"
         path="/privacy"
-        description="Cookie-free privacy commitment and terms of use for RVSCAS DevSphere."
+        description="Cookie-free privacy commitment and terms of use for RVSCAS Tech Space."
       />
       <PageHero
         title="Privacy & Terms"
@@ -19,7 +19,7 @@ export default function Privacy() {
           <section>
             <h2>Cookie-Free Portal</h2>
             <p className="muted">
-              RVSCAS DevSphere does not use advertising trackers, third-party analytics cookies, or behavioral profiling. Only essential browser local storage is used on your device to remember your dark/light theme preference and, for staff only, an encrypted admin session token.
+              RVSCAS Tech Space does not use advertising trackers, third-party analytics cookies, or behavioral profiling. Only essential browser local storage is used on your device to remember your dark/light theme preference and, for staff only, an encrypted admin session token.
             </p>
           </section>
           <section>

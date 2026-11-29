@@ -38,7 +38,7 @@ function Login({ onLogin, expired }) {
 
   return (
     <div className="container">
-      <Seo title="Admin Login" path="/admin" description="Department staff sign-in for RVSCAS DevSphere." />
+      <Seo title="Admin Login" path="/admin" description="Department staff sign-in for RVSCAS Tech Space." />
       <form className="panel login-box" onSubmit={submit} noValidate>
         <div className="row" style={{ gap: 10, marginBottom: 8 }}>
           <div className="ico-badge"><Icons.Lock size={20} /></div>
@@ -208,7 +208,7 @@ export default function AdminRoutes() {
 
   return (
     <div className="admin-wrap">
-      <Seo title="Admin Portal" path={location.pathname} description="Manage RVSCAS DevSphere content." />
+      <Seo title="Admin Portal" path={location.pathname} description="Manage RVSCAS Tech Space content." />
       <aside className="admin-side desktop-only" aria-label="Admin menu">
         <AdminMenuLinks onLogout={logout} />
       </aside>

@@ -28,7 +28,7 @@ const origins = Array.from(new Set([...DEFAULT_ORIGINS, ...envOrigins]));
 app.use(cors({ origin: origins }));
 app.use(express.json({ limit: '100kb' }));
 
-app.get('/', (req, res) => res.json({ name: 'RVSCAS DevSphere API', ok: true }));
+app.get('/', (req, res) => res.json({ name: 'RVSCAS Tech Space API', ok: true }));
 app.use('/api', api);
 
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
@@ -48,7 +48,7 @@ async function start(uri) {
   await mongoose.connect(mongoUri);
   console.log('MongoDB connected');
   const port = process.env.PORT || 5001;
-  return app.listen(port, () => console.log(`DevSphere API running on port ${port}`));
+  return app.listen(port, () => console.log(`Tech Space API running on port ${port}`));
 }
 
 if (require.main === module) {

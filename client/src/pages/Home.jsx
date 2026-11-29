@@ -35,7 +35,7 @@ const HOW_IT_WORKS = [
   },
   {
     step: 4,
-    title: 'Showcase on DevSphere',
+    title: 'Showcase on Tech Space',
     text: 'Publish your finished project or Google Play app to inspire peers, alumni, and recruiters.',
     Icon: Icons.Sparkles,
   },
@@ -43,7 +43,7 @@ const HOW_IT_WORKS = [
 
 const FAQS = [
   {
-    q: 'Who can submit a project idea on DevSphere?',
+    q: 'Who can submit a project idea on Tech Space?',
     a: 'Any student of the Department of MCA at RVS College of Arts and Science can submit an idea—individual or team—for mini projects, major projects, or hackathons.',
   },
   {
@@ -122,7 +122,7 @@ export default function Home() {
   const jsonLd = useMemo(() => ({
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
-    name: `RVSCAS DevSphere — ${DEPT}`,
+    name: `RVSCAS Tech Space — ${DEPT}`,
     parentOrganization: COLLEGE,
     address: {
       '@type': 'PostalAddress',
@@ -146,7 +146,7 @@ export default function Home() {
     <>
       <Seo
         path="/"
-        description={`RVSCAS DevSphere is the official innovation portal of the ${DEPT}, ${COLLEGE}, ${LOCATION}.`}
+        description={`RVSCAS Tech Space is the official innovation portal of the ${DEPT}, ${COLLEGE}, ${LOCATION}.`}
         jsonLd={jsonLd}
       />
 
@@ -165,7 +165,7 @@ export default function Home() {
               <RotatingText words={HERO_PHRASES} interval={3000} paused={heroPaused} />
             </h1>
             <p className="hero-lead">
-              Explore real-world software, Google Play apps, and applied research built by MCA students at {COLLEGE}, {LOCATION}.
+              Explore real-world software, Google Play apps, and applied research <span className="hero-lead-accent">built by MCA students</span> at {COLLEGE}, {LOCATION}.
             </p>
             <div className="row">
               <Link to="/projects" className="btn amber">
@@ -176,14 +176,15 @@ export default function Home() {
               </Link>
             </div>
             <p className="hero-trust">
-              Built by MCA students · {COLLEGE}, Coimbatore
+              <span className="hero-highlight">Built by MCA Students</span>
+              <span>{COLLEGE}, Coimbatore</span>
             </p>
           </div>
 
           <div className="hero-visual">
             <img
               src="/hero-innovation.png"
-              alt="3D isometric DevSphere illustration with glowing amber globe, code panels, and connected AI network nodes"
+              alt="3D isometric Tech Space illustration with glowing amber globe, code panels, and connected AI network nodes"
               width={1024}
               height={764}
               decoding="async"

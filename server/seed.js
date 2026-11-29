@@ -24,7 +24,7 @@ const data = {
   events: [
     { title: 'MERN Stack Workshop', description: 'Two-day hands-on workshop building a full-stack app from scratch.', type: 'Workshop', date: d('2026-12-10'), venue: 'MCA Computing Lab' },
     { title: 'MCA 2026 Batch Orientation', description: 'Welcome session for the new batch: curriculum, labs and opportunities.', type: 'Orientation', date: d('2026-12-02'), venue: 'Seminar Hall' },
-    { title: 'DevSphere Hackathon 24h', description: 'Build a working prototype in 24 hours. Teams of up to 4.', type: 'Hackathon', date: d('2027-01-20'), venue: 'Main Auditorium', registrationUrl: 'https://example.com/register' },
+    { title: 'Tech Space Hackathon 24h', description: 'Build a working prototype in 24 hours. Teams of up to 4.', type: 'Hackathon', date: d('2027-01-20'), venue: 'Main Auditorium', registrationUrl: 'https://example.com/register' },
     { title: 'Guest Lecture: Cloud Careers', description: 'Industry speaker on cloud and DevOps career paths.', type: 'Guest Lecture', date: d('2026-09-15'), venue: 'Seminar Hall' },
   ],
   achievements: [

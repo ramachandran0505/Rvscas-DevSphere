@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE = 'RVSCAS DevSphere';
+const SITE = 'RVSCAS Tech Space';
 const DEFAULT_DESC = 'Innovation portal of the Department of MCA, RVS College of Arts and Science, Sulur, Coimbatore.';
 
 function setMeta(attr, key, val) {
