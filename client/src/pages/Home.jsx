@@ -14,27 +14,38 @@ const HERO_PHRASES = [
   'Innovation That Matters',
 ];
 
+const QUICK_DOMAINS = [
+  'Web',
+  'AI/ML',
+  'Mobile',
+  'IoT',
+  'Cloud',
+  'Cybersecurity',
+  'Data Science',
+  'Blockchain',
+];
+
 const HOW_IT_WORKS = [
   {
-    step: 1,
+    step: '01',
     title: 'Submit Idea',
     text: 'Pitch the problem, proposed solution, and preferred tech stack to receive a trackable Idea ID.',
     Icon: Icons.Lightbulb,
   },
   {
-    step: 2,
+    step: '02',
     title: 'Faculty Review',
     text: 'Department mentors review feasibility, update status, and leave actionable feedback in your tracker.',
     Icon: Icons.Shield,
   },
   {
-    step: 3,
+    step: '03',
     title: 'Build with a Mentor',
     text: 'Collaborate in our computing labs and iterate on your prototype with dedicated MCA faculty guidance.',
     Icon: Icons.Code,
   },
   {
-    step: 4,
+    step: '04',
     title: 'Showcase on Tech Space',
     text: 'Publish your finished project or Google Play app to inspire peers, alumni, and recruiters.',
     Icon: Icons.Sparkles,
@@ -154,8 +165,10 @@ export default function Home() {
       <section className="hero">
         <div className="hero-grid" aria-hidden="true" />
         <div className="container hero-inner">
-          <div>
-            <span className="eyebrow"><Icons.Code size={14} /> Learn · Build · Innovate</span>
+          <div className="hero-copy">
+            <span className="eyebrow">
+              <Icons.Code size={14} /> Learn · Build · Innovate
+            </span>
             <h1
               onMouseEnter={() => setHeroPaused(true)}
               onMouseLeave={() => setHeroPaused(false)}
@@ -166,26 +179,32 @@ export default function Home() {
               <RotatingText words={HERO_PHRASES} interval={3000} paused={heroPaused} />
             </h1>
             <p className="hero-lead">
-              Explore real-world software, Google Play apps, and applied research <span className="hero-lead-accent">built by MCA students</span> at {COLLEGE}, {LOCATION}.
+              Explore real-world software, Google Play apps, and applied research{' '}
+              <span className="hero-lead-accent">built by MCA students</span> at {COLLEGE}, {LOCATION}.
             </p>
-            <div className="row">
-              <Link to="/projects" className="btn amber">
+
+            <div className="hero-actions">
+              <Link to="/projects" className="btn amber hero-btn-main">
                 Explore Projects <Icons.ArrowRight size={17} />
               </Link>
               <Link to="/apps" className="btn hero-apps-btn">
                 <Icons.Smartphone size={17} /> Google Play Apps
               </Link>
               <Link to="/submit-idea" className="btn ghost on-dark">
-                <Icons.Lightbulb size={17} /> Submit Your Idea
+                <Icons.Lightbulb size={17} /> Submit Idea
               </Link>
             </div>
-            <p className="hero-trust">
-              <span className="hero-highlight">Built by MCA Students</span>
-              <span>{COLLEGE}, Coimbatore</span>
-            </p>
+
+            <div className="hero-trust">
+              <span className="hero-highlight">
+                <Icons.Award size={14} /> Built by MCA Students
+              </span>
+              <span>{COLLEGE} · Coimbatore</span>
+            </div>
           </div>
 
           <div className="hero-visual">
+            <div className="hero-visual-glow" aria-hidden="true" />
             <img
               src="/hero-innovation.png"
               alt="3D isometric Tech Space illustration with glowing amber globe, code panels, and connected AI network nodes"
@@ -198,62 +217,22 @@ export default function Home() {
       </section>
 
       <div className="container">
-        <div className="stats" aria-live="polite">
+        <nav className="stats" aria-label="Portal highlights" aria-live="polite">
           {[
-            ['projects', 'Projects', Icons.Folder],
-            ['apps', 'Published Apps', Icons.Smartphone],
-            ['events', 'Events', Icons.Calendar],
-            ['awards', 'Achievements', Icons.Trophy],
-            ['alumni', 'Alumni Stories', Icons.GraduationCap],
-          ].map(([k, label, Icon]) => (
-            <div className="stat" key={k}>
+            ['projects', 'Projects', Icons.Folder, '/projects', false],
+            ['apps', 'Play Store Apps', Icons.Smartphone, '/apps', true],
+            ['events', 'Events', Icons.Calendar, '/events', false],
+            ['awards', 'Achievements', Icons.Trophy, '/achievements', false],
+            ['alumni', 'Alumni Stories', Icons.GraduationCap, '/alumni', false],
+          ].map(([k, label, Icon, to, highlight]) => (
+            <Link key={k} to={to} className={`stat${highlight ? ' stat-featured' : ''}`}>
               <div className="stat-ico" aria-hidden="true"><Icon size={20} /></div>
               <AnimatedCounter value={s ? s[k] : null} />
               <span>{label}</span>
-            </div>
+            </Link>
           ))}
-        </div>
+        </nav>
       </div>
-
-      <section className="section">
-        <div className="container">
-          <Reveal>
-            <div className="section-head">
-              <div>
-                <h2 className="section-title">About the Department</h2>
-                <p className="section-sub">A hub for software engineering, applied research, and student-led innovation.</p>
-              </div>
-            </div>
-            <div className="grid-two">
-              <div className="panel">
-                <p>
-                  The {DEPT} at {COLLEGE} empowers postgraduate students to learn modern stacks, collaborate across teams, and ship impactful software. Under dedicated faculty guidance, students build full-stack applications, AI systems, IoT prototypes, and Google Play apps.
-                </p>
-                <div className="row" style={{ marginTop: 16 }}>
-                  <Link to="/faculty" className="btn">Meet our faculty <Icons.ArrowRight size={16} /></Link>
-                  <Link to="/contact" className="btn secondary">Visit campus</Link>
-                </div>
-              </div>
-              <div className="vm">
-                <div className="vm-card">
-                  <div className="ico-badge"><Icons.Eye size={22} /></div>
-                  <div>
-                    <h3>Our Vision</h3>
-                    <p className="muted" style={{ margin: 0 }}>To be a leading centre for technology and practical innovation in computer applications.</p>
-                  </div>
-                </div>
-                <div className="vm-card">
-                  <div className="ico-badge"><Icons.Target size={22} /></div>
-                  <div>
-                    <h3>Our Mission</h3>
-                    <p className="muted" style={{ margin: 0 }}>To educate, mentor, and empower students to build reliable solutions that matter.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       <section className="section alt">
         <div className="container">
@@ -261,16 +240,19 @@ export default function Home() {
             <div className="apps-spotlight">
               <div className="section-head" style={{ marginBottom: 20 }}>
                 <div>
-                  <span className="tag amber" style={{ marginBottom: 8 }}>
+                  <span className="tag amber" style={{ marginBottom: 10 }}>
                     <Icons.Smartphone size={13} /> Live on Google Play Store
                   </span>
                   <h2 className="section-title">Google Play Applications</h2>
-                  <p className="section-sub">Mobile apps designed, built, and published by our MCA student developers.</p>
+                  <p className="section-sub">
+                    Production mobile apps designed, engineered, and published on Google Play by MCA students.
+                  </p>
                 </div>
                 <Link to="/apps" className="btn amber">
                   Explore All Apps {apps.data?.length ? `(${apps.data.length})` : ''} <Icons.ArrowRight size={16} />
                 </Link>
               </div>
+
               <Loader loading={apps.loading} error={apps.error} onRetry={apps.reload} count={3}>
                 {!apps.data?.length ? (
                   <Empty
@@ -290,11 +272,22 @@ export default function Home() {
                               {a.tagline && <span className="muted" style={{ fontSize: '0.88rem' }}>{a.tagline}</span>}
                             </div>
                           </div>
+
+                          <div className="row" style={{ gap: 6 }}>
+                            {Number(a.rating) > 0 ? (
+                              <span className="tag amber"><Stars value={a.rating} /> {a.rating}</span>
+                            ) : (
+                              <span className="tag ok">Published on Google Play</span>
+                            )}
+                            {a.downloads && <span className="tag">{a.downloads}</span>}
+                          </div>
+
                           {a.developers?.length > 0 && (
                             <p className="muted" style={{ margin: 0, fontSize: '0.88rem' }}>
-                              Developed by {a.developers.join(', ')}
+                              Developed by <b>{a.developers.join(', ')}</b>
                             </p>
                           )}
+
                           <div className="row" style={{ marginTop: 'auto', paddingTop: 6 }}>
                             {safeUrl(a.playStoreUrl) && (
                               <a className="btn small" href={safeUrl(a.playStoreUrl)} target="_blank" rel="noopener noreferrer">
@@ -302,7 +295,7 @@ export default function Home() {
                               </a>
                             )}
                             <Link to="/apps" className="btn small secondary">
-                              View all
+                              All Apps
                             </Link>
                           </div>
                         </div>
@@ -321,18 +314,48 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <div>
-                <h2 className="section-title">Featured Student Projects</h2>
-                <p className="section-sub">Hand-picked mini and major projects from recent MCA batches.</p>
+                <h2 className="section-title">Featured Projects &amp; Tech Domains</h2>
+                <p className="section-sub">Explore software builds across domains or browse the complete MCA archive.</p>
               </div>
               <Link to="/projects" className="btn small secondary">View all projects <Icons.ArrowRight size={15} /></Link>
             </div>
+
+            <div className="domain-strip" role="navigation" aria-label="Browse projects by domain">
+              {QUICK_DOMAINS.map((cat) => (
+                <Link key={cat} to={`/projects?category=${encodeURIComponent(cat)}`} className="chip domain-chip">
+                  <Icons.Code size={14} /> {cat}
+                </Link>
+              ))}
+            </div>
+
             <Loader loading={featured.loading} error={featured.error} onRetry={featured.reload} count={3}>
               {!featured.data?.length ? (
-                <Empty
-                  title="No featured projects yet"
-                  text="Browse the complete project archive to see student work."
-                  action={<Link to="/projects" className="btn">Explore Projects</Link>}
-                />
+                <div className="grid-two">
+                  <div className="panel stack">
+                    <span className="tag amber" style={{ alignSelf: 'flex-start' }}>Student Repository</span>
+                    <h3 style={{ margin: 0 }}>Browse All MCA Projects</h3>
+                    <p className="muted" style={{ margin: 0 }}>
+                      Explore mini and major projects categorized by domain, tech stack, and academic batch.
+                    </p>
+                    <div style={{ marginTop: 'auto' }}>
+                      <Link to="/projects" className="btn">
+                        Explore Projects <Icons.ArrowRight size={16} />
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="panel stack">
+                    <span className="tag ok" style={{ alignSelf: 'flex-start' }}>Pitch &amp; Track</span>
+                    <h3 style={{ margin: 0 }}>Have a Project Concept?</h3>
+                    <p className="muted" style={{ margin: 0 }}>
+                      Submit your proposal online, receive an Idea ID, and collaborate with faculty mentors from prototype to launch.
+                    </p>
+                    <div style={{ marginTop: 'auto' }}>
+                      <Link to="/submit-idea" className="btn amber">
+                        <Icons.Lightbulb size={16} /> Submit Your Idea
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               ) : (
                 <div className="grid">
                   {featured.data.slice(0, 3).map((p, i) => (
@@ -363,6 +386,53 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <div>
+                <h2 className="section-title">About the Department</h2>
+                <p className="section-sub">A hub for software engineering, applied research, and student-led innovation.</p>
+              </div>
+            </div>
+            <div className="bento-dept">
+              <div className="panel dept-feature">
+                <span className="tag amber" style={{ alignSelf: 'flex-start', marginBottom: 10 }}>{DEPT}</span>
+                <h3 style={{ fontSize: 'var(--text-xl)', marginBottom: 10 }}>Engineering Practical Software Together</h3>
+                <p>
+                  The {DEPT} at {COLLEGE} empowers postgraduate students to master modern stacks, collaborate across teams, and ship impactful software. Under dedicated faculty guidance, students build full-stack web apps, AI systems, IoT prototypes, and Google Play mobile apps.
+                </p>
+                <div className="tags" style={{ marginBottom: 18 }}>
+                  <span className="tag">Dedicated Computing Labs</span>
+                  <span className="tag">Faculty Mentorship</span>
+                  <span className="tag">Hackathons &amp; Workshops</span>
+                </div>
+                <div className="row" style={{ marginTop: 'auto' }}>
+                  <Link to="/faculty" className="btn">Meet our faculty <Icons.ArrowRight size={16} /></Link>
+                  <Link to="/contact" className="btn secondary">Visit campus</Link>
+                </div>
+              </div>
+              <div className="vm">
+                <div className="vm-card vm-accent-primary">
+                  <div className="ico-badge"><Icons.Eye size={22} /></div>
+                  <div>
+                    <h3>Our Vision</h3>
+                    <p className="muted" style={{ margin: 0 }}>To be a leading centre for technology and practical innovation in computer applications.</p>
+                  </div>
+                </div>
+                <div className="vm-card vm-accent-amber">
+                  <div className="ico-badge"><Icons.Target size={22} /></div>
+                  <div>
+                    <h3>Our Mission</h3>
+                    <p className="muted" style={{ margin: 0 }}>To educate, mentor, and empower students to build reliable solutions that matter.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section-head">
+              <div>
                 <h2 className="section-title">How It Works</h2>
                 <p className="section-sub">From classroom spark to mentored software in four steps.</p>
               </div>
@@ -383,7 +453,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section alt">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -444,7 +514,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section alt">
+      <section className="section">
         <div className="container">
           <Reveal>
             <div className="section-head">
@@ -453,7 +523,7 @@ export default function Home() {
                 <p className="section-sub">Quick answers about projects, idea tracking, and mentoring.</p>
               </div>
             </div>
-            <div className="accordion" style={{ maxWidth: 820 }}>
+            <div className="accordion" style={{ maxWidth: 860 }}>
               {FAQS.map((item, idx) => (
                 <details className="acc-item" key={item.q} open={idx === 0}>
                   <summary className="acc-summary">
@@ -468,7 +538,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section alt">
         <div className="container">
           <Reveal>
             <div className="cta-band">
@@ -484,6 +554,9 @@ export default function Home() {
               <div className="row">
                 <Link to="/submit-idea" className="btn amber">
                   <Icons.Lightbulb size={17} /> Submit Your Idea
+                </Link>
+                <Link to="/apps" className="btn hero-apps-btn">
+                  <Icons.Smartphone size={17} /> Play Store Apps
                 </Link>
                 <Link to="/events" className="btn ghost on-dark">
                   Upcoming Events
