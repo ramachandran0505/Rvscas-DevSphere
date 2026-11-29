@@ -18,27 +18,25 @@ const QUICK_ACCESS = [
   {
     to: '/apps',
     title: 'Google Play Apps',
-    text: 'Download live Android apps built and published by MCA students.',
+    text: 'Try live Android apps built and shipped by our MCA cohorts.',
     Icon: Icons.Smartphone,
-    featured: true,
-    badge: 'Live on Play Store',
   },
   {
     to: '/faculty',
     title: 'Faculty Mentors',
-    text: 'Meet the professors guiding projects, labs, and applied research.',
+    text: 'Connect with professors guiding software labs and research.',
     Icon: Icons.Users,
   },
   {
     to: '/alumni',
-    title: 'Alumni Corner',
-    text: 'See where MCA graduates are engineering software across the industry.',
+    title: 'Alumni Stories',
+    text: 'Follow where RVSCAS graduates build software in industry.',
     Icon: Icons.GraduationCap,
   },
   {
     to: '/feedback',
-    title: 'Student Feedback',
-    text: 'Read verified reviews and share your experience with the department.',
+    title: 'Student Reviews',
+    text: 'Read peer feedback on campus learning and project mentoring.',
     Icon: Icons.MessageSquare,
   },
 ];
@@ -187,7 +185,7 @@ export default function Home() {
         <div className="container hero-inner">
           <div className="hero-copy">
             <span className="eyebrow">
-              <Icons.Code size={14} /> Learn · Build · Innovate
+              <Icons.Code size={14} /> Think · Engineer · Ship
             </span>
             <h1
               onMouseEnter={() => setHeroPaused(true)}
@@ -199,8 +197,8 @@ export default function Home() {
               <RotatingText words={HERO_PHRASES} interval={3000} paused={heroPaused} />
             </h1>
             <p className="hero-lead">
-              Explore real-world software, Google Play apps, and applied research{' '}
-              <span className="hero-lead-accent">built by MCA students</span> at {COLLEGE}, {LOCATION}.
+              From lab prototypes to live releases—discover full-stack systems,{' '}
+              <span className="hero-lead-accent">Google Play apps</span>, and applied research crafted in our postgraduate computing labs.
             </p>
 
             <div className="hero-actions">
@@ -216,7 +214,7 @@ export default function Home() {
               <span className="hero-highlight">
                 <Icons.Award size={14} /> Built by MCA Students
               </span>
-              <span>{COLLEGE}</span>
+              <span>{COLLEGE} · {LOCATION}</span>
             </div>
           </div>
 
@@ -242,11 +240,19 @@ export default function Home() {
               ['events', 'Events', Icons.Calendar, '/events', false],
               ['awards', 'Achievements', Icons.Trophy, '/achievements', false],
               ['alumni', 'Alumni Stories', Icons.GraduationCap, '/alumni', false],
-            ].map(([k, label, Icon, to, highlight]) => (
-              <Link key={k} to={to} className={`stat pillar-card${highlight ? ' stat-featured' : ''}`}>
-                <div className="stat-ico" aria-hidden="true"><Icon size={20} /></div>
+            ].map(([k, label, Icon, to, live], idx) => (
+              <Link
+                key={k}
+                to={to}
+                className={`stat${live ? ' stat-featured' : ''}`}
+                style={{ '--stagger': `${idx * 55}ms` }}
+              >
+                <div className="stat-ico" aria-hidden="true"><Icon size={18} /></div>
                 <div className="pillar-meta">
-                  <AnimatedCounter value={s ? s[k] : null} />
+                  <div className="stat-num-row">
+                    <AnimatedCounter value={s ? s[k] : null} />
+                    {live && <span className="live-dot" title="Live on Google Play" aria-hidden="true" />}
+                  </div>
                   <span className="pillar-label">{label}</span>
                 </div>
               </Link>
@@ -260,24 +266,28 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <div>
-                <span className="section-overline">Portal Directory</span>
-                <h2 className="section-title">Quick Access</h2>
-                <p className="section-sub">Explore published mobile apps, faculty mentors, alumni stories, and student feedback.</p>
+                <span className="section-overline">Department Ecosystem</span>
+                <h2 className="section-title">Explore Beyond Projects</h2>
+                <p className="section-sub">
+                  Discover live Play Store apps, dedicated mentors, alumni journeys, and campus voices.
+                </p>
               </div>
             </div>
             <div className="quick-grid">
-              {QUICK_ACCESS.map(({ to, title, text, Icon, featured: isFeatured, badge }) => (
-                <Link key={to} to={to} className={`card hover quick-card${isFeatured ? ' quick-featured' : ''}`}>
-                  <div className="body">
-                    <div className="row between" style={{ marginBottom: 4 }}>
-                      <div className="ico-badge"><Icon size={20} /></div>
-                      {badge && <span className="tag amber">{badge}</span>}
+              {QUICK_ACCESS.map(({ to, title, text, Icon }, idx) => (
+                <Link
+                  key={to}
+                  to={to}
+                  className="card hover quick-card"
+                  style={{ '--stagger': `${idx * 70}ms` }}
+                >
+                  <div className="body quick-body">
+                    <div className="quick-head">
+                      <div className="ico-badge quick-ico" aria-hidden="true"><Icon size={20} /></div>
+                      <span className="quick-arrow" aria-hidden="true"><Icons.ArrowRight size={17} /></span>
                     </div>
                     <h3>{title}</h3>
-                    <p className="muted" style={{ margin: 0 }}>{text}</p>
-                    <span className="quick-link-arrow">
-                      Open {title} <Icons.ArrowRight size={15} />
-                    </span>
+                    <p className="muted quick-desc">{text}</p>
                   </div>
                 </Link>
               ))}
@@ -419,6 +429,11 @@ export default function Home() {
                           <span className="tag">{p.type}</span>
                         </div>
                         <h3>{p.title}</h3>
+                        {p.team?.length > 0 && (
+                          <p className="muted" style={{ margin: 0, fontSize: '0.86rem' }}>
+                            Developed by <b>{p.team.join(', ')}</b>
+                          </p>
+                        )}
                         <p className="muted">{p.description?.length > 96 ? `${p.description.slice(0, 96)}…` : p.description}</p>
                         <div style={{ marginTop: 'auto' }}>
                           <Tags items={(p.techStack || []).slice(0, 4)} />

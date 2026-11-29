@@ -223,24 +223,38 @@ function Footer() {
 
   return (
     <footer className="footer">
+      <div className="footer-accent" aria-hidden="true" />
       <div className="container">
         <div className="cols">
-          <div>
-            <div className="row" style={{ gap: 10, marginBottom: 10 }}>
-              <LogoMark size={48} />
-              <h4 style={{ margin: 0 }}>RVSCAS Tech Space</h4>
+          <div className="footer-brand-col">
+            <div className="footer-brand-head">
+              <LogoMark size={46} />
+              <div>
+                <h4 className="footer-title">RVSCAS Tech Space</h4>
+                <span className="footer-sub">{DEPT}</span>
+              </div>
             </div>
-            <p className="muted" style={{ color: '#d0c8c8' }}>
-              The innovation portal of the {DEPT}, {COLLEGE}. Learn, build, and turn student ideas into real software.
+            <p className="footer-desc">
+              Official student innovation hub of {COLLEGE}. Learn, build, and turn campus ideas into real software.
             </p>
-            <p style={{ marginBottom: 0, fontSize: '0.88rem' }}>
-              {LOCATION} – 641402 ·{' '}
-              <a href="https://mcatechspace.in/" target="_blank" rel="noopener noreferrer">
+            <div className="footer-meta">
+              <span className="footer-loc">
+                <Icons.MapPin size={14} aria-hidden="true" /> {LOCATION} – 641402
+              </span>
+              <a
+                href="https://mcatechspace.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-site-pill"
+              >
+                <Icons.Globe size={13} aria-hidden="true" />
                 mcatechspace.in
+                <Icons.ExternalLink size={12} aria-hidden="true" />
               </a>
-            </p>
+            </div>
           </div>
-          <div>
+
+          <div className="footer-col">
             <h4>Explore</h4>
             <ul className="footer-links">
               {explore.map((i) => (
@@ -248,7 +262,8 @@ function Footer() {
               ))}
             </ul>
           </div>
-          <div>
+
+          <div className="footer-col">
             <h4>Community</h4>
             <ul className="footer-links">
               {community.map((i) => (
@@ -256,8 +271,9 @@ function Footer() {
               ))}
             </ul>
           </div>
-          <div>
-            <h4>Staff</h4>
+
+          <div className="footer-col footer-col-staff">
+            <h4>Staff &amp; Legal</h4>
             <ul className="footer-links">
               {staff.map((i) => (
                 <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>
@@ -265,9 +281,10 @@ function Footer() {
             </ul>
           </div>
         </div>
+
         <div className="copy">
           <span>© {new Date().getFullYear()} {DEPT} · {COLLEGE}</span>
-          <span>Cookie-free portal · Built for students</span>
+          <span className="footer-badge">Built by MCA Students · Cookie-free</span>
         </div>
       </div>
     </footer>

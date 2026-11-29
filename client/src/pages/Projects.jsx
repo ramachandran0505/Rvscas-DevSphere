@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useFetch } from '../api';
-import { Empty, Loader, PageHero, Tags, Thumb } from '../components/Common';
+import { Empty, Loader, PageHero, safeUrl, Tags, Thumb } from '../components/Common';
 import { Icons } from '../components/Icons';
 import { Seo } from '../components/Seo';
 
@@ -159,6 +159,11 @@ export default function Projects() {
                         {p.featured && <span className="tag ok">Featured</span>}
                       </div>
                       <h3>{p.title}</h3>
+                      {p.team?.length > 0 && (
+                        <p className="muted" style={{ margin: 0, fontSize: '0.86rem' }}>
+                          Developed by <b>{p.team.join(', ')}</b>
+                        </p>
+                      )}
                       <p className="muted">
                         {p.description?.length > 105 ? `${p.description.slice(0, 105)}…` : p.description}
                       </p>
@@ -167,6 +172,11 @@ export default function Projects() {
                         <Link to={`/projects/${p._id}`} className="btn small">
                           View Details <Icons.ArrowRight size={15} />
                         </Link>
+                        {safeUrl(p.demoUrl) && (
+                          <a className="btn small secondary" href={safeUrl(p.demoUrl)} target="_blank" rel="noopener noreferrer">
+                            Live Demo <Icons.ExternalLink size={13} />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </article>
