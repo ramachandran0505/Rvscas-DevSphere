@@ -5,23 +5,19 @@ import { COLLEGE, DEPT, LOCATION } from './Common';
 import { Icons, LogoMark } from './Icons';
 import { CommandPalette } from './CommandPalette';
 
-const TOP_NAV_LINKS = [
-  ['/', 'Home'],
-  ['/projects', 'Projects'],
-  ['/apps', 'Apps'],
-  ['/events', 'Events'],
-  ['/faculty', 'Faculty'],
-];
-
-const NAV_LINKS = [
-  ['/', 'Home', Icons.Home],
-  ['/projects', 'Projects', Icons.Folder],
-  ['/apps', 'Apps', Icons.Smartphone],
-  ['/events', 'Events', Icons.Calendar],
-  ['/achievements', 'Achievements', Icons.Trophy],
-  ['/faculty', 'Faculty', Icons.Users],
-  ['/alumni', 'Alumni', Icons.GraduationCap],
-  ['/feedback', 'Feedback', Icons.MessageSquare],
+const NAV_ITEMS = [
+  { to: '/', label: 'Home', Icon: Icons.Home, nav: true, group: 'Explore', footerLabel: 'Home' },
+  { to: '/projects', label: 'Projects', Icon: Icons.Folder, nav: true, group: 'Explore', footerLabel: 'Student Projects' },
+  { to: '/events', label: 'Events', Icon: Icons.Calendar, nav: true, group: 'Explore', footerLabel: 'Events & Hackathons' },
+  { to: '/achievements', label: 'Achievements', Icon: Icons.Trophy, nav: true, group: 'Explore', footerLabel: 'Achievements' },
+  { to: '/submit-idea', label: 'Submit Idea', Icon: Icons.Lightbulb, nav: true, cta: true, group: 'Explore', footerLabel: 'Submit / Track Idea' },
+  { to: '/apps', label: 'Play Store Apps', Icon: Icons.Smartphone, group: 'Explore', footerLabel: 'Google Play Apps' },
+  { to: '/faculty', label: 'Faculty Mentors', Icon: Icons.Users, group: 'Community', footerLabel: 'Faculty Mentors' },
+  { to: '/alumni', label: 'Alumni Corner', Icon: Icons.GraduationCap, group: 'Community', footerLabel: 'Alumni Stories' },
+  { to: '/feedback', label: 'Student Feedback', Icon: Icons.MessageSquare, group: 'Community', footerLabel: 'Student Feedback' },
+  { to: '/contact', label: 'Contact & Campus', Icon: Icons.MapPin, group: 'Community', footerLabel: 'Contact & Location' },
+  { to: '/admin', label: 'Admin Portal', Icon: Icons.Shield, group: 'Staff', footerLabel: 'Admin Portal', hideInDrawer: true },
+  { to: '/privacy', label: 'Privacy & Terms', Icon: Icons.Lock, group: 'Staff', footerLabel: 'Privacy & Terms (Cookie-free)', hideInDrawer: true },
 ];
 
 function Announcement() {
@@ -49,12 +45,20 @@ function Announcement() {
 
 function Header({ theme, toggleTheme, onOpenSearch }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
   const drawerRef = useRef(null);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -64,7 +68,8 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
 
     const panel = drawerRef.current;
     const focusables = () => panel?.querySelectorAll('a[href], button:not([disabled])');
-    focusables()?.[0]?.focus?.();
+    const first = focusables()?.[0];
+    first?.focus?.();
 
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -74,12 +79,14 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
       if (e.key === 'Tab' && panel) {
         const list = Array.from(focusables() || []);
         if (!list.length) return;
-        if (e.shiftKey && document.activeElement === list[0]) {
+        const head = list[0];
+        const tail = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === head) {
           e.preventDefault();
-          list[list.length - 1].focus();
-        } else if (!e.shiftKey && document.activeElement === list[list.length - 1]) {
+          tail.focus();
+        } else if (!e.shiftKey && document.activeElement === tail) {
           e.preventDefault();
-          list[0].focus();
+          head.focus();
         }
       }
     };
@@ -91,9 +98,13 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
     };
   }, [open]);
 
+  const topNavItems = NAV_ITEMS.filter((item) => item.nav && !item.cta);
+  const ctaItem = NAV_ITEMS.find((item) => item.cta);
+  const drawerItems = NAV_ITEMS.filter((item) => !item.hideInDrawer && !item.cta);
+
   return (
     <>
-      <header className="header">
+      <header className={`header${scrolled ? ' scrolled' : ''}`}>
         <div className="container bar">
           <Link to="/" className="brand">
             <LogoMark size={38} />
@@ -104,7 +115,7 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
           </Link>
 
           <nav className="nav-desktop" aria-label="Main navigation">
-            {TOP_NAV_LINKS.map(([to, label]) => (
+            {topNavItems.map(({ to, label }) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
                 {label}
               </NavLink>
@@ -124,10 +135,16 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
               <kbd className="kbd">⌘K</kbd>
             </button>
 
-            <Link to="/submit-idea" className="btn amber small header-cta" aria-label="Submit Idea">
-              <Icons.Lightbulb size={16} />
-              <span className="cta-text-full">Submit Idea</span>
-            </Link>
+            {ctaItem && (
+              <NavLink
+                to={ctaItem.to}
+                className={({ isActive }) => `btn amber small header-cta${isActive ? ' nav-cta-active' : ''}`}
+                aria-label={ctaItem.label}
+              >
+                <ctaItem.Icon size={16} />
+                <span className="cta-text-full">{ctaItem.label}</span>
+              </NavLink>
+            )}
 
             <button
               type="button"
@@ -160,19 +177,16 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
               <span className="row" style={{ gap: 8, fontWeight: 800 }}>
                 <LogoMark size={28} /> Tech Space
               </span>
-              <button type="button" className="btn small secondary" onClick={() => setOpen(false)} aria-label="Close navigation menu">
+              <button type="button" className="btn small secondary drawer-close-btn" onClick={() => setOpen(false)} aria-label="Close navigation menu">
                 <Icons.Close size={18} />
               </button>
             </div>
             <nav className="drawer-nav" aria-label="Mobile navigation">
-              {NAV_LINKS.map(([to, label, Icon]) => (
+              {drawerItems.map(({ to, label, Icon }) => (
                 <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')}>
                   <Icon size={18} /> {label}
                 </NavLink>
               ))}
-              <NavLink to="/contact" className={({ isActive }) => (isActive ? 'active' : '')}>
-                <Icons.MapPin size={18} /> Contact
-              </NavLink>
             </nav>
             <div className="drawer-foot">
               <button
@@ -185,9 +199,11 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
               >
                 <Icons.Search size={18} /> Search Tech Space
               </button>
-              <Link to="/submit-idea" className="btn amber">
-                <Icons.Lightbulb size={18} /> Submit an Idea
-              </Link>
+              {ctaItem && (
+                <Link to={ctaItem.to} className="btn amber">
+                  <ctaItem.Icon size={18} /> {ctaItem.label}
+                </Link>
+              )}
               <button type="button" className="btn secondary" onClick={toggleTheme}>
                 {theme === 'dark' ? <Icons.Sun size={18} /> : <Icons.Moon size={18} />}
                 {theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
@@ -201,6 +217,10 @@ function Header({ theme, toggleTheme, onOpenSearch }) {
 }
 
 function Footer() {
+  const explore = NAV_ITEMS.filter((i) => i.group === 'Explore');
+  const community = NAV_ITEMS.filter((i) => i.group === 'Community');
+  const staff = NAV_ITEMS.filter((i) => i.group === 'Staff');
+
   return (
     <footer className="footer">
       <div className="container">
@@ -213,39 +233,36 @@ function Footer() {
             <p className="muted" style={{ color: '#d0c8c8' }}>
               The innovation portal of the {DEPT}, {COLLEGE}. Learn, build, and turn student ideas into real software.
             </p>
+            <p style={{ marginBottom: 0, fontSize: '0.88rem' }}>
+              {LOCATION} – 641402 ·{' '}
+              <a href="https://mcatechspace.in/" target="_blank" rel="noopener noreferrer">
+                mcatechspace.in
+              </a>
+            </p>
           </div>
           <div>
             <h4>Explore</h4>
             <ul className="footer-links">
-              <li><Link to="/projects">Student Projects</Link></li>
-              <li><Link to="/apps">Play Store Apps</Link></li>
-              <li><Link to="/events">Events & Hackathons</Link></li>
-              <li><Link to="/submit-idea">Submit / Track Idea</Link></li>
-              <li><Link to="/faculty">Faculty Mentors</Link></li>
+              {explore.map((i) => (
+                <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>
+              ))}
             </ul>
           </div>
           <div>
-            <h4>Department</h4>
+            <h4>Community</h4>
             <ul className="footer-links">
-              <li><Link to="/achievements">Achievements</Link></li>
-              <li><Link to="/alumni">Alumni Stories</Link></li>
-              <li><Link to="/feedback">Student Feedback</Link></li>
-              <li><Link to="/contact">Contact & Location</Link></li>
-              <li><Link to="/privacy">Privacy & Terms (Cookie-free)</Link></li>
+              {community.map((i) => (
+                <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>
+              ))}
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
-            <p style={{ marginBottom: 8 }}>
-              {DEPT}<br />
-              {COLLEGE}<br />
-              {LOCATION} – 641402
-            </p>
-            <p style={{ marginBottom: 0 }}>
-              <a href="https://mcatechspace.in/" target="_blank" rel="noopener noreferrer">
-                https://mcatechspace.in/
-              </a>
-            </p>
+            <h4>Staff</h4>
+            <ul className="footer-links">
+              {staff.map((i) => (
+                <li key={i.to}><Link to={i.to}>{i.footerLabel}</Link></li>
+              ))}
+            </ul>
           </div>
         </div>
         <div className="copy">
@@ -303,7 +320,9 @@ export function PublicLayout({ theme, toggleTheme }) {
       <a className="skip-link" href="#main">Skip to main content</a>
       {!isAdmin && <Announcement />}
       <Header theme={theme} toggleTheme={toggleTheme} onOpenSearch={() => setPaletteOpen(true)} />
-      <main id="main" tabIndex={-1}><Outlet /></main>
+      <main id="main" tabIndex={-1}>
+        <Outlet />
+      </main>
       {!isAdmin && <Footer />}
       <BackToTop />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />

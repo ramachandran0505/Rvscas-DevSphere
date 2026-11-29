@@ -16,6 +16,7 @@ app.set('trust proxy', 1);
 app.use(helmet());
 const DEFAULT_ORIGINS = [
   'http://localhost:5173',
+  'http://localhost:5174',
   'https://mcatechspace.in',
   'https://www.mcatechspace.in',
   'https://rvscas-dev-sphere.vercel.app',

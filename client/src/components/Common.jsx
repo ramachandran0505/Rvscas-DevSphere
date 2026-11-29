@@ -247,7 +247,7 @@ export function Reveal({ children, className = '' }) {
           obs.disconnect();
         }
       },
-      { threshold: 0.08 }
+      { threshold: 0.01, rootMargin: '120px 0px' }
     );
     obs.observe(el);
     return () => obs.disconnect();
