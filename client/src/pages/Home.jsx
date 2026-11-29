@@ -27,25 +27,25 @@ const HOW_IT_WORKS = [
   {
     step: '01',
     title: 'Submit Your Idea',
-    text: 'Share the problem, proposed solution, and stack to receive a trackable Idea ID.',
+    text: 'Share the problem, solution approach, and tech stack to get a trackable Idea ID.',
     Icon: Icons.Lightbulb,
   },
   {
     step: '02',
     title: 'Faculty Review',
-    text: 'MCA mentors evaluate feasibility and post structured feedback right in your tracker.',
+    text: 'MCA mentors evaluate feasibility and share structured guidance in your tracker.',
     Icon: Icons.Shield,
   },
   {
     step: '03',
     title: 'Mentored Build',
-    text: 'Develop and refine your application in computing labs with dedicated faculty guidance.',
+    text: 'Build and refine your software in campus labs alongside dedicated faculty mentors.',
     Icon: Icons.Code,
   },
   {
     step: '04',
     title: 'Publish & Showcase',
-    text: 'Launch finished software and Google Play apps for peers, alumni, and recruiters.',
+    text: 'Ship finished applications and Google Play releases for peers and recruiters.',
     Icon: Icons.Sparkles,
   },
 ];
@@ -84,7 +84,7 @@ function AnimatedCounter({ value }) {
     }
     let start = null;
     let raf = 0;
-    const dur = 650;
+    const dur = 600;
     const step = (ts) => {
       if (!start) start = ts;
       const p = Math.min(1, (ts - start) / dur);
@@ -160,15 +160,15 @@ export default function Home() {
       value: s && s.projects > 0 ? s.projects : null,
       titleFallback: 'MCA Archive',
       label: 'Student Projects',
-      sub: 'Web, AI/ML & IoT builds',
+      sub: 'Web, AI/ML & IoT',
     },
     {
       key: 'ideas',
       to: '/submit-idea',
       Icon: Icons.Lightbulb,
       titleFallback: 'Idea Hub',
-      label: 'Pitch & Track',
-      sub: 'Submit project concepts',
+      label: 'Submit & Track',
+      sub: 'Pitch project concepts',
     },
   ];
 
@@ -197,7 +197,7 @@ export default function Home() {
               <RotatingText words={HERO_PHRASES} interval={3000} paused={heroPaused} />
             </h1>
             <p className="hero-lead">
-              Official MCA innovation showcase for Google Play mobile apps, applied research, and full-stack software{' '}
+              Official MCA engineering portal showcasing Google Play mobile apps, applied research, and full-stack software{' '}
               <span className="hero-lead-accent">built by MCA students</span> under faculty mentorship.
             </p>
 
@@ -222,96 +222,98 @@ export default function Home() {
           </div>
 
           <div className="hero-visual">
-            <div className="hero-visual-glow" aria-hidden="true" />
-            <img
-              src="/hero-innovation.png"
-              alt="3D isometric Tech Space illustration with glowing amber globe, code panels, and connected AI network nodes"
-              width={1024}
-              height={764}
-              decoding="async"
-            />
+            <div className="hero-visual-card">
+              <div className="hero-visual-glow" aria-hidden="true" />
+              <img
+                src="/hero-innovation.png"
+                alt="3D isometric Tech Space illustration with glowing amber globe, code panels, and connected AI network nodes"
+                width={1024}
+                height={764}
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="container">
-        <nav className="stats-pillars" aria-label="Portal quick access" aria-live="polite">
-          {quickPillars.map(({ key, to, Icon, value, titleFallback, label, sub, featured: isFeatured }) => (
-            <Link key={key} to={to} className={`stat pillar-card${isFeatured ? ' stat-featured' : ''}`}>
-              <div className="stat-ico" aria-hidden="true"><Icon size={20} /></div>
-              {value !== undefined && value !== null ? (
-                <AnimatedCounter value={value} />
-              ) : (
-                <b className="pillar-title">{titleFallback || 'Explore'}</b>
-              )}
-              <span className="pillar-label">{label}</span>
-              <small className="pillar-sub">{sub}</small>
-            </Link>
-          ))}
-        </nav>
+      <div className="metrics-band">
+        <div className="container">
+          <nav className="stats-pillars" aria-label="Portal quick access" aria-live="polite">
+            {quickPillars.map(({ key, to, Icon, value, titleFallback, label, sub, featured: isFeatured }) => (
+              <Link key={key} to={to} className={`stat pillar-card${isFeatured ? ' stat-featured' : ''}`}>
+                <div className="stat-ico" aria-hidden="true"><Icon size={20} /></div>
+                <div className="pillar-meta">
+                  {value !== undefined && value !== null ? (
+                    <AnimatedCounter value={value} />
+                  ) : (
+                    <b className="pillar-title">{titleFallback || 'Explore'}</b>
+                  )}
+                  <span className="pillar-label">{label}</span>
+                  <small className="pillar-sub">{sub}</small>
+                </div>
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
 
       {(apps.loading || apps.error || appsList.length > 0) && (
         <section className="section">
           <div className="container">
             <Reveal>
-              <div className="apps-spotlight">
-                <div className="section-head" style={{ marginBottom: 20 }}>
-                  <div>
-                    <span className="tag amber" style={{ marginBottom: 10 }}>
-                      <Icons.Smartphone size={13} /> Live Student Releases
-                    </span>
-                    <h2 className="section-title">Google Play Applications</h2>
-                    <p className="section-sub">
-                      Mobile apps designed, built, and published on the Google Play Store by MCA student developers.
-                    </p>
-                  </div>
-                  <Link to="/apps" className="btn amber">
-                    View All Apps {appsList.length ? `(${appsList.length})` : ''} <Icons.ArrowRight size={16} />
-                  </Link>
+              <div className="section-head">
+                <div>
+                  <span className="section-overline">Google Play Store</span>
+                  <h2 className="section-title">Google Play Applications</h2>
+                  <p className="section-sub">
+                    Production mobile apps designed, built, and published by MCA student developers.
+                  </p>
                 </div>
-
-                <Loader loading={apps.loading} error={apps.error} onRetry={apps.reload} count={3}>
-                  <div className="grid">
-                    {appsList.slice(0, 3).map((a, i) => (
-                      <article className="card hover" key={a._id}>
-                        <div className="body">
-                          <div className="row nowrap" style={{ alignItems: 'center' }}>
-                            <AppIcon app={a} i={i} />
-                            <div style={{ minWidth: 0 }}>
-                              <h3>{a.name}</h3>
-                              {a.tagline && <span className="muted" style={{ fontSize: '0.88rem' }}>{a.tagline}</span>}
-                            </div>
-                          </div>
-
-                          <div className="row" style={{ gap: 6 }}>
-                            {Number(a.rating) > 0 ? (
-                              <span className="tag amber"><Stars value={a.rating} /> {a.rating}</span>
-                            ) : (
-                              <span className="tag ok">Google Play</span>
-                            )}
-                            {a.downloads && <span className="tag">{a.downloads}</span>}
-                          </div>
-
-                          {a.developers?.length > 0 && (
-                            <p className="muted" style={{ margin: 0, fontSize: '0.88rem' }}>
-                              By <b>{a.developers.join(', ')}</b>
-                            </p>
-                          )}
-
-                          {safeUrl(a.playStoreUrl) && (
-                            <div style={{ marginTop: 'auto', paddingTop: 6 }}>
-                              <a className="btn small" href={safeUrl(a.playStoreUrl)} target="_blank" rel="noopener noreferrer">
-                                <Icons.Smartphone size={15} /> Get on Google Play <Icons.ExternalLink size={13} />
-                              </a>
-                            </div>
-                          )}
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </Loader>
+                <Link to="/apps" className="btn amber">
+                  View All Apps {appsList.length ? `(${appsList.length})` : ''} <Icons.ArrowRight size={16} />
+                </Link>
               </div>
+
+              <Loader loading={apps.loading} error={apps.error} onRetry={apps.reload} count={3}>
+                <div className="grid">
+                  {appsList.slice(0, 3).map((a, i) => (
+                    <article className="card hover" key={a._id}>
+                      <div className="body">
+                        <div className="row nowrap" style={{ alignItems: 'center' }}>
+                          <AppIcon app={a} i={i} />
+                          <div style={{ minWidth: 0 }}>
+                            <h3>{a.name}</h3>
+                            {a.tagline && <span className="muted" style={{ fontSize: '0.88rem' }}>{a.tagline}</span>}
+                          </div>
+                        </div>
+
+                        <div className="row" style={{ gap: 6 }}>
+                          {Number(a.rating) > 0 ? (
+                            <span className="tag amber"><Stars value={a.rating} /> {a.rating}</span>
+                          ) : (
+                            <span className="tag ok">Google Play</span>
+                          )}
+                          {a.downloads && <span className="tag">{a.downloads}</span>}
+                        </div>
+
+                        {a.developers?.length > 0 && (
+                          <p className="muted" style={{ margin: 0, fontSize: '0.88rem' }}>
+                            Developed by <b>{a.developers.join(', ')}</b>
+                          </p>
+                        )}
+
+                        {safeUrl(a.playStoreUrl) && (
+                          <div style={{ marginTop: 'auto', paddingTop: 6 }}>
+                            <a className="btn small" href={safeUrl(a.playStoreUrl)} target="_blank" rel="noopener noreferrer">
+                              <Icons.Smartphone size={15} /> Get on Google Play <Icons.ExternalLink size={13} />
+                            </a>
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </Loader>
             </Reveal>
           </div>
         </section>
@@ -323,6 +325,7 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <div>
+                  <span className="section-overline">Student Builds</span>
                   <h2 className="section-title">Featured Student Projects</h2>
                   <p className="section-sub">Selected mini and major software engineering builds from recent MCA batches.</p>
                 </div>
@@ -356,16 +359,16 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <div>
+                <span className="section-overline">Department Overview</span>
                 <h2 className="section-title">Department of MCA Innovation Hub</h2>
-                <p className="section-sub">Bridging postgraduate coursework with real-world product engineering and research.</p>
+                <p className="section-sub">Bridging postgraduate coursework with real-world product engineering and applied research.</p>
               </div>
             </div>
             <div className="bento-dept">
               <div className="panel dept-feature">
-                <span className="tag amber" style={{ alignSelf: 'flex-start', marginBottom: 10 }}>{DEPT}</span>
                 <h3 style={{ fontSize: 'var(--text-xl)', marginBottom: 10 }}>From Classroom Labs to Production Releases</h3>
                 <p>
-                  Students in the {DEPT} at {COLLEGE} design full-stack web platforms, Android apps, AI/ML models, and IoT prototypes under experienced faculty mentorship.
+                  Students in the {DEPT} at {COLLEGE} architect full-stack web applications, Android mobile apps, AI/ML models, and IoT prototypes guided by experienced faculty mentors.
                 </p>
                 <div className="domain-strip" role="navigation" aria-label="Explore project focus areas">
                   {FOCUS_AREAS.map((cat) => (
@@ -391,7 +394,7 @@ export default function Home() {
                   <div className="ico-badge"><Icons.Target size={22} /></div>
                   <div>
                     <h3>Our Mission</h3>
-                    <p className="muted" style={{ margin: 0 }}>To mentor, equip, and empower MCA students to ship reliable real-world solutions.</p>
+                    <p className="muted" style={{ margin: 0 }}>To mentor, equip, and empower MCA students to ship reliable real-world software solutions.</p>
                   </div>
                 </div>
               </div>
@@ -405,16 +408,17 @@ export default function Home() {
           <Reveal>
             <div className="section-head">
               <div>
+                <span className="section-overline">Workflow</span>
                 <h2 className="section-title">From Idea to Launch</h2>
-                <p className="section-sub">Four clear stages connecting student proposals with faculty mentorship.</p>
+                <p className="section-sub">Four structured stages connecting student proposals with faculty mentorship.</p>
               </div>
             </div>
             <div className="steps-grid">
               {HOW_IT_WORKS.map(({ step, title, text, Icon }) => (
                 <article className="step-card" key={step}>
-                  <div className="row between" style={{ marginBottom: 12 }}>
-                    <div className="step-num" style={{ marginBottom: 0 }}>{step}</div>
-                    <div className="ico-badge"><Icon size={20} /></div>
+                  <div className="row between" style={{ marginBottom: 14 }}>
+                    <span className="step-code">STEP {step}</span>
+                    <div className="ico-badge"><Icon size={19} /></div>
                   </div>
                   <h3>{title}</h3>
                   <p className="muted" style={{ margin: 0 }}>{text}</p>
@@ -431,6 +435,7 @@ export default function Home() {
             <Reveal>
               <div className="section-head">
                 <div>
+                  <span className="section-overline">Testimonials</span>
                   <h2 className="section-title">Student Voices</h2>
                   <p className="section-sub">
                     Average rating {feedback.data?.average || '–'} / 5 from {feedback.data?.count || 0} verified reviews.
@@ -489,10 +494,10 @@ export default function Home() {
               <div>
                 <span className="eyebrow" style={{ marginBottom: 12 }}><Icons.Lightbulb size={14} /> Build With Us</span>
                 <h2 style={{ color: '#fff', fontSize: 'var(--text-2xl)', marginBottom: 8 }}>
-                  Ready to turn your concept into a working MCA project?
+                  Ready to build your next MCA software project?
                 </h2>
                 <p style={{ color: '#f2e0e0', margin: 0 }}>
-                  Submit your idea in under two minutes, collaborate with faculty mentors, and publish your work.
+                  Submit your project concept in minutes, collaborate with faculty mentors, and publish your work.
                 </p>
               </div>
               <div className="row">
