@@ -65,10 +65,10 @@
   --z-toast: 80;
 
   /* Transitions */
-  --dur-fast: 140ms;
-  --dur-base: 220ms;
-  --dur-slow: 420ms;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 560ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --stagger: 0ms;
 
   --header-h: 60px;
@@ -127,6 +127,14 @@ body {
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+.page-enter {
+  animation: pageFadeIn 420ms var(--ease) both;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 code, pre, kbd {
@@ -1547,13 +1555,47 @@ textarea { min-height: 104px; resize: vertical; }
   font-weight: 600;
 }
 
-/* Reveal micro-interaction (keeps content readable if scrolled fast or captured full-page) */
+/* Smooth Scroll Reveal + Site-Wide Staggered Content Entrances */
 .reveal {
-  opacity: 1;
-  transform: translateY(14px);
-  transition: transform var(--dur-slow) var(--ease);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease);
 }
 .reveal.in { opacity: 1; transform: none; }
+
+.bento-dept > *,
+.vm > *,
+.grid-two > *,
+.accordion > *,
+.reviews-track > *,
+.cta-band,
+.toolbar,
+.filters,
+.footer .cols > * {
+  animation: cardEnter var(--dur-slow) var(--ease) both;
+}
+.bento-dept > *:nth-child(2),
+.vm > *:nth-child(2),
+.grid-two > *:nth-child(2),
+.accordion > *:nth-child(2),
+.reviews-track > *:nth-child(2),
+.footer .cols > *:nth-child(2) { animation-delay: 65ms; }
+.accordion > *:nth-child(3),
+.reviews-track > *:nth-child(3),
+.footer .cols > *:nth-child(3) { animation-delay: 130ms; }
+.accordion > *:nth-child(4),
+.reviews-track > *:nth-child(4),
+.footer .cols > *:nth-child(4) { animation-delay: 195ms; }
+
+.resp-table tbody tr {
+  animation: cardEnter var(--dur-slow) var(--ease) both;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+.resp-table tbody tr:nth-child(2) { animation-delay: 45ms; }
+.resp-table tbody tr:nth-child(3) { animation-delay: 90ms; }
+.resp-table tbody tr:nth-child(4) { animation-delay: 135ms; }
+.resp-table tbody tr:nth-child(5) { animation-delay: 180ms; }
+.resp-table tbody tr:nth-child(n + 6) { animation-delay: 225ms; }
 
 /* Admin Layout & Mobile-First Stacked Card Tables */
 .admin-wrap {

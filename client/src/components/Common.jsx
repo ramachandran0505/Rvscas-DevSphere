@@ -247,10 +247,14 @@ export function Reveal({ children, className = '' }) {
           obs.disconnect();
         }
       },
-      { threshold: 0.01, rootMargin: '120px 0px' }
+      { threshold: 0.01, rootMargin: '100px 0px' }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    const fallback = setTimeout(() => setShown(true), 650);
+    return () => {
+      clearTimeout(fallback);
+      obs.disconnect();
+    };
   }, []);
 
   return <div ref={ref} className={`reveal${shown ? ' in' : ''} ${className}`}>{children}</div>;

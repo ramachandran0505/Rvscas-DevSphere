@@ -338,7 +338,9 @@ export function PublicLayout({ theme, toggleTheme }) {
       {!isAdmin && <Announcement />}
       <Header theme={theme} toggleTheme={toggleTheme} onOpenSearch={() => setPaletteOpen(true)} />
       <main id="main" tabIndex={-1}>
-        <Outlet />
+        <div key={pathname} className="page-enter">
+          <Outlet />
+        </div>
       </main>
       {!isAdmin && <Footer />}
       <BackToTop />
