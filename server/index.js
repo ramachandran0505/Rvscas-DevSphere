@@ -14,20 +14,7 @@ if (!process.env.JWT_SECRET) {
 
 app.set('trust proxy', 1);
 app.use(helmet());
-const DEFAULT_ORIGINS = [
-  'http://localhost:5173',
-  'http://localhost:5174',
-  'https://mcatechspace.in',
-  'https://www.mcatechspace.in',
-  'https://rvscas-dev-sphere.vercel.app',
-  'https://rvscasmcafsd2k25.in',
-  'https://www.rvscasmcafsd2k25.in',
-];
-const envOrigins = (process.env.CLIENT_ORIGIN || '')
-  .split(',')
-  .map((s) => s.trim().replace(/\/$/, ''))
-  .filter(Boolean);
-const origins = Array.from(new Set([...DEFAULT_ORIGINS, ...envOrigins]));
+const origins = require('./origins')(process.env.CLIENT_ORIGIN);
 app.use(cors({ origin: origins }));
 app.use(express.json({ limit: '100kb' }));
 
